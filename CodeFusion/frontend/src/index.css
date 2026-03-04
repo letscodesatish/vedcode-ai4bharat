@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #9d00ff;
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-border: #334155;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-100 font-sans antialiased selection:bg-neon-blue/30 selection:text-neon-blue;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-dark-card/60 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+  .neon-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple drop-shadow-[0_0_8px_rgba(0,243,255,0.5)];
+  }
+  .neon-border {
+    @apply border border-transparent bg-clip-border rounded-lg relative;
+  }
+  .neon-border::before {
+    @apply content-[''] absolute inset-0 -z-10 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg blur-sm opacity-50;
+  }
+}
